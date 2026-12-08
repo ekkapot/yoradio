@@ -1,3 +1,6 @@
+> **CYD 2.8 fork** - ค่าบอร์ด ESP32-2432S028R (ILI9341 + XPT2046 + ลำโพง DAC), วิธี build/แฟลช และปัญหาที่เจอ: ดู **[CYD-2.8.md](CYD-2.8.md)
+> This is a personal fork; only board config + docs differ from upstream v0.9.693.
+
 # ёRadio
 <img src="images/yologo.png" width="190" height="142">
 
