@@ -29,5 +29,8 @@
 //#define IR_PIN              27 // Not used here
 //#define LIGHT_SENSOR        34 // Enable it to get automatic brightness control 
 #define AUTOBACKLIGHT_MAX   1024
+// จอ CYD ใช้ฟอนต์ ASCII ของ Adafruit ซึ่งไม่มีไอคอน RSSI ของ yoRadio
+// -> แสดง RSSI เป็นข้อความ "WiFi -55" แทนไอคอนแท่ง
+#define RSSI_DIGIT          true
  
 #endif
