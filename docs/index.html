@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติดตั้ง yoRadio ภาษาไทย</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.7; text-align: center; }
+  ol { text-align: left; }
+  .warn { color: #d32f2f; font-weight: 600; }
+  esp-web-install-button button { font: inherit; font-size: 1.1rem; padding: .8rem 2rem; border: 0; border-radius: .6rem; background: #00796b; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>yoRadio ภาษาไทย</h1>
+  <p>ติดตั้งผ่านเบราว์เซอร์ ต่อบอร์ดเข้าคอมด้วยสาย USB แล้วกดปุ่ม</p>
+  <p class="warn">สำหรับ ESP32 CYD 2.8″ จอ ILI9341 (ESP32-2432S028R) เสียงผ่าน DAC ภายในเท่านั้น<br>การติดตั้งจะลบข้อมูลเดิมในบอร์ดทั้งหมด</p>
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate">ติดตั้ง yoRadio</button>
+    <span slot="unsupported">กรุณาใช้ Chrome หรือ Edge บนคอมพิวเตอร์</span>
+    <span slot="not-allowed">ต้องเปิดหน้านี้ผ่าน https</span>
+  </esp-web-install-button>
+  <h2>หลังติดตั้ง</h2>
+  <ol>
+    <li>เชื่อม WiFi ชื่อ <b>yoRadioAP</b> รหัส <b>12345987</b></li>
+    <li>เปิด <b>http://192.168.4.1/</b> แล้วตั้งค่า WiFi บ้าน</li>
+  </ol>
+  <p>ไม่เจอพอร์ต? ใช้สาย USB ที่ส่งข้อมูลได้ และติดตั้งไดรเวอร์ CH340</p>
+  <p><a href="https://github.com/ekkapot/yoradio">ซอร์สโค้ด (GPL-3.0)</a> · พัฒนาต่อจาก <a href="https://github.com/e2002/yoradio">e2002/yoradio</a></p>
+</body>
+</html>

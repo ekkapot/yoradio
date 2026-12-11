@@ -1,0 +1,12 @@
+{
+  "name": "yoRadio ภาษาไทย (CYD 2.8 ILI9341)",
+  "version": "0.9.720-thai1",
+  "new_install_improv_wait_time": 0,
+  "builds": [{
+    "chipFamily": "ESP32",
+    "parts": [
+      { "path": "firmware.bin", "offset": 0 },
+      { "path": "spiffs.bin", "offset": 3997696 }
+    ]
+  }]
+}
