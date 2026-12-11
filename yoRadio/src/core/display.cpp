@@ -581,6 +581,11 @@ char *split(char *str, const char *delim) {
 }
 
 void Display::_title() {
+  #ifdef THAI_FONT
+  // wipe leftover pixels between title2 and the VU meter (weather repaints itself when it scrolls)
+  if(_title2 && _mode==PLAYER)
+    dsp.fillRect(title2Conf.widget.left, title2Conf.widget.top + 19, title2Conf.width, 21, config.theme.background);
+  #endif
   if (strlen(config.station.title) > 0) {
     char tmpbuf[strlen(config.station.title)+1];
     strlcpy(tmpbuf, config.station.title, strlen(config.station.title)+1);

@@ -3,11 +3,15 @@
 
 #ifdef PSFBUFFER
 #include <Adafruit_GFX.h>
+#include "thai.h"
 
 class  psFrameBuffer : public Adafruit_GFX {
   public:
     psFrameBuffer(int16_t w, int16_t h):Adafruit_GFX(w, h){ setTextWrap(false); cp437(true); }
     ~psFrameBuffer(){ freeBuffer(); }
+    #ifdef THAI_FONT
+    THAI_WRITE_METHOD
+    #endif
     bool ready() { return _ready; }
     
     void freeBuffer(){

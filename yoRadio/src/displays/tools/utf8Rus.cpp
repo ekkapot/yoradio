@@ -2,6 +2,7 @@
 #include "../../core/options.h"
 #include "../dspcore.h"
 #include "utf8Rus.h"
+#include "thai.h"
 
 size_t strlen_utf8(const char* s) {
   size_t count = 0;
@@ -22,6 +23,10 @@ size_t strlen_utf8(const char* s) {
 
 char* utf8Rus(const char* str, bool uppercase) {
   static char out[BUFLEN];
+#ifdef THAI_FONT
+  utf8ToTis620(str, out, BUFLEN, uppercase);
+  return out;
+#endif
   int outPos = 0;
 #if defined(DSP_LCD) && !defined(LCD_RUS)
   static const char* mapD0[] = {

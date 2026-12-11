@@ -1,0 +1,5 @@
+# ไฟล์เฉพาะเครื่อง / ผลลัพธ์ build — ไม่ควรขึ้น git
+yoRadio/data/data/wifi.csv
+*.bin
+build/
+.pio/

@@ -72,11 +72,11 @@ const char        apPassTxt[]    PROGMEM = "PASSWORD";
 const char       bootstrFmt[]    PROGMEM = "Trying to %s";
 const char        apSettFmt[]    PROGMEM = "SETTINGS PAGE ON: HTTP://%s/";
 #if EXT_WEATHER
-const char       weatherFmt[]    PROGMEM = "%s, %.1f\011C \007 feels like: %.1f\011C \007 pressure: %d мм \007 humidity: %d%% \007 wind: %.1f m/s [%s]";
+const char       weatherFmt[]    PROGMEM = "%s, %.1f\011C \007 รู้สึกเหมือน %.1f\011C \007 ความกด %d mm \007 ความชื้น %d%% \007 ลม %.1f m/s [%s]";
 #else
-const char       weatherFmt[]    PROGMEM = "%s, %.1f\011C \007 pressure: %d mm \007 humidity: %d%%";
+const char       weatherFmt[]    PROGMEM = "%s, %.1f\011C \007 ความกด: %d mm \007 ความชื้น: %d%%";
 #endif
 const char     weatherUnits[]    PROGMEM = "metric";   /* standard, metric, imperial */
-const char      weatherLang[]    PROGMEM = "en";       /* https://openweathermap.org/current#multi */
+const char      weatherLang[]    PROGMEM = "th";       /* https://openweathermap.org/current#multi */
 
 #endif

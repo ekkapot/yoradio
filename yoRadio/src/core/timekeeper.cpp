@@ -27,7 +27,7 @@
 #define SYNC_STACK_SIZE       1024 * 4
 #define SYNC_TASK_CORE        0
 #define SYNC_TASK_PRIORITY    3
-#define WEATHER_STRING_L      254
+#define WEATHER_STRING_L      600
 
 #ifdef HEAP_DBG
   void printHeapFragmentationInfo(const char* title){

@@ -2,6 +2,7 @@
 #define common_gfx_h
 #include "../widgets/widgetsconfig.h" // displayXXXDDDDconf.h
 #include "utf8Rus.h"
+#include "thai.h"
 
 typedef struct clipArea {
   uint16_t left; 
@@ -15,6 +16,9 @@ class psFrameBuffer;
 class DspCore: public yoDisplay {
   public:
     DspCore();
+    #ifdef THAI_FONT
+    THAI_WRITE_METHOD
+    #endif
     void initDisplay();
     void clearDsp(bool black=false);
     void printClock(){}

@@ -1,3 +1,4 @@
+#include "../displays/tools/thai.h"
 #include "../core/options.h"
 #if VS1053_CS==255
 /*
@@ -5045,6 +5046,9 @@ uint16_t Audio::readMetadata(uint16_t maxBytes, bool first) {
             // "StreamTitle='60s 03 05 Magic60s';StreamUrl='';"
             // Isolate the StreamTitle, remove leading and trailing quotes if present.
             if(m_f_Log) log_i("metaline %s", chbuf);
+            #ifdef THAI_FONT
+            tis620MetaToUtf8(chbuf, sizeof(chbuf));
+            #endif
             latinToUTF8(chbuf, sizeof(chbuf)); // convert to UTF-8 if necessary
             int pos = indexOf(chbuf, "song_spot", 0);    // remove some irrelevant infos
             if(pos > 3) {                                // e.g. song_spot="T" MediaBaseId="0" itunesTrackId="0"

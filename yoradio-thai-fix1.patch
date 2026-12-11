@@ -1,0 +1,30 @@
+diff --git a/yoRadio/src/core/display.cpp b/yoRadio/src/core/display.cpp
+index 4dcfd25..f8637a8 100644
+--- a/yoRadio/src/core/display.cpp
++++ b/yoRadio/src/core/display.cpp
+@@ -581,6 +581,11 @@ char *split(char *str, const char *delim) {
+ }
+ 
+ void Display::_title() {
++  #ifdef THAI_FONT
++  // wipe leftover pixels between title2 and the VU meter (only while weather is hidden)
++  if(_title2 && _mode==PLAYER && !config.store.showweather)
++    dsp.fillRect(title2Conf.widget.left, title2Conf.widget.top + 19, title2Conf.width, 21, config.theme.background);
++  #endif
+   if (strlen(config.station.title) > 0) {
+     char tmpbuf[strlen(config.station.title)+1];
+     strlcpy(tmpbuf, config.station.title, strlen(config.station.title)+1);
+diff --git a/yoRadio/src/displays/tools/thai.cpp b/yoRadio/src/displays/tools/thai.cpp
+index dcfcaaf..48b7045 100644
+--- a/yoRadio/src/displays/tools/thai.cpp
++++ b/yoRadio/src/displays/tools/thai.cpp
+@@ -27,7 +27,8 @@ void utf8ToTis620(const char* in, char* out, size_t outsize, bool uppercase) {
+   size_t n = 0;
+   while (*p && n + 2 < outsize) {
+     if (*p < 0x80) {
+-      out[n++] = uppercase ? toupper(*p) : *p;
++      if (*p == '\r' || *p == '\n') out[n++] = ' ';   // never start a second line
++      else out[n++] = uppercase ? toupper(*p) : *p;
+       p++;
+     } else if (p[0] == 0xE0 && (p[1] == 0xB8 || p[1] == 0xB9) && (p[2] & 0xC0) == 0x80) {
+       uint16_t cp = 0x0E00 + (p[1] == 0xB9 ? 0x40 : 0) + (p[2] & 0x3F);

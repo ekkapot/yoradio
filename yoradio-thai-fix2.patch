@@ -1,0 +1,28 @@
+diff --git a/yoRadio/locale/displayL10n_en.h b/yoRadio/locale/displayL10n_en.h
+index 87a60ac..2f46b0b 100644
+--- a/yoRadio/locale/displayL10n_en.h
++++ b/yoRadio/locale/displayL10n_en.h
+@@ -72,7 +72,7 @@ const char        apPassTxt[]    PROGMEM = "PASSWORD";
+ const char       bootstrFmt[]    PROGMEM = "Trying to %s";
+ const char        apSettFmt[]    PROGMEM = "SETTINGS PAGE ON: HTTP://%s/";
+ #if EXT_WEATHER
+-const char       weatherFmt[]    PROGMEM = "%s, %.1f\011C \007 feels like: %.1f\011C \007 pressure: %d мм \007 humidity: %d%% \007 wind: %.1f m/s [%s]";
++const char       weatherFmt[]    PROGMEM = "%s, %.1f\011C \007 feels like: %.1f\011C \007 pressure: %d mm \007 humidity: %d%% \007 wind: %.1f m/s [%s]";
+ #else
+ const char       weatherFmt[]    PROGMEM = "%s, %.1f\011C \007 pressure: %d mm \007 humidity: %d%%";
+ #endif
+diff --git a/yoRadio/src/core/display.cpp b/yoRadio/src/core/display.cpp
+index f8637a8..51f3cba 100644
+--- a/yoRadio/src/core/display.cpp
++++ b/yoRadio/src/core/display.cpp
+@@ -582,8 +582,8 @@ char *split(char *str, const char *delim) {
+ 
+ void Display::_title() {
+   #ifdef THAI_FONT
+-  // wipe leftover pixels between title2 and the VU meter (only while weather is hidden)
+-  if(_title2 && _mode==PLAYER && !config.store.showweather)
++  // wipe leftover pixels between title2 and the VU meter (weather repaints itself when it scrolls)
++  if(_title2 && _mode==PLAYER)
+     dsp.fillRect(title2Conf.widget.left, title2Conf.widget.top + 19, title2Conf.width, 21, config.theme.background);
+   #endif
+   if (strlen(config.station.title) > 0) {

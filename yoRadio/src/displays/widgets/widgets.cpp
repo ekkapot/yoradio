@@ -8,6 +8,15 @@
 #include "../../core/config.h"
 #include "../tools/l10n.h"
 #include "../tools/psframebuffer.h"
+#include "../tools/thai.h"
+
+#ifdef THAI_FONT
+  #define TEXT_COLS(s)  thaiColumns(s)
+  #define WINDOW_SIZE   (3 * (MAX_WIDTH / _charWidth + 1))
+#else
+  #define TEXT_COLS(s)  strlen(s)
+  #define WINDOW_SIZE   (MAX_WIDTH / _charWidth + 1)
+#endif
 
 /************************
       FILL WIDGET
@@ -40,6 +49,9 @@ void TextWidget::_charSize(uint8_t textsize, uint8_t& width, uint16_t& height){
 #ifndef DSP_LCD
   width = textsize * CHARWIDTH;
   height = textsize * CHARHEIGHT;
+  #ifdef THAI_FONT
+  height = thaiLineHeight(textsize);
+  #endif
 #else
   width = 1;
   height = 1;
@@ -60,7 +72,7 @@ void TextWidget::init(WidgetConfig wconf, uint16_t buffsize, bool uppercase, uin
 
 void TextWidget::setText(const char* txt) {
   strlcpy(_text, utf8Rus(txt, _uppercase), _buffsize);
-  _textwidth = strlen(_text) * _charWidth;
+  _textwidth = TEXT_COLS(_text) * _charWidth;
   if (strcmp(_oldtext, _text) == 0) return;
   if (_active) dsp.fillRect(_oldleft == 0 ? _realLeft() : min(_oldleft, _realLeft()),  _config.top, max(_oldtextwidth, _textwidth), _textheight, _bgcolor);
   _oldtextwidth = _textwidth;
@@ -125,8 +137,8 @@ void ScrollWidget::init(const char* separator, ScrollConfig conf, uint16_t fgcol
   _sepwidth = strlen(_sep) * _charWidth;
   _width = conf.width;
   _backMove.width = _width;
-  _window = (char *) malloc(sizeof(char) * (MAX_WIDTH / _charWidth + 1));
-  memset(_window, 0, (MAX_WIDTH / _charWidth + 1));  // +1?
+  _window = (char *) malloc(WINDOW_SIZE);
+  memset(_window, 0, WINDOW_SIZE);
   _doscroll = false;
   #ifdef PSFBUFFER
   _fb = new psFrameBuffer(dsp.width(), dsp.height());
@@ -155,7 +167,7 @@ bool ScrollWidget::_checkIsScrollNeeded() {
 void ScrollWidget::setText(const char* txt) {
   strlcpy(_text, utf8Rus(txt, _uppercase), _buffsize - 1);
   if (strcmp(_oldtext, _text) == 0) return;
-  _textwidth = strlen(_text) * _charWidth;
+  _textwidth = TEXT_COLS(_text) * _charWidth;
   _x = _fb->ready()?0:_config.left;
   _doscroll = _checkIsScrollNeeded();
   if (dsp.getScrollId() == this) dsp.setScrollId(NULL);
@@ -167,14 +179,24 @@ void ScrollWidget::setText(const char* txt) {
       #ifdef PSFBUFFER
         _fb->fillRect(0, 0, _width, _textheight, _bgcolor);
         _fb->setCursor(0, 0);
+        #ifdef THAI_FONT
+        snprintf(_window, WINDOW_SIZE, "%s", _text);
+        thaiTruncate(_window, _width / _charWidth);
+        #else
         snprintf(_window, _width / _charWidth + 1, "%s", _text); //TODO
+        #endif
         _fb->print(_window);
         _fb->display();
       #endif
       } else {
         dsp.fillRect(_config.left,  _config.top, _width, _textheight, _bgcolor);
         dsp.setCursor(_config.left, _config.top);
+        #ifdef THAI_FONT
+        snprintf(_window, WINDOW_SIZE, "%s", _text);
+        thaiTruncate(_window, _width / _charWidth);
+        #else
         snprintf(_window, _width / _charWidth + 1, "%s", _text); //TODO
+        #endif
         dsp.setClipping({_config.left, _config.top, _width, _textheight});
         dsp.print(_window);
         dsp.clearClipping();
@@ -235,6 +257,15 @@ void ScrollWidget::_draw() {
     const char* _cursor = _text + _newx / _charWidth;
     uint16_t hiddenChars = _cursor - _text;
     uint8_t addChars = _fb->ready()?2:1;
+  #ifdef THAI_FONT
+    size_t total = thaiColumns(_text);
+    hiddenChars = _newx / _charWidth;           // columns, not bytes
+    if (hiddenChars < total)
+      snprintf(_window, WINDOW_SIZE, "%s%s%s", _text + thaiIndex(_text, hiddenChars), _sep, _text);
+    else
+      snprintf(_window, WINDOW_SIZE, "%s%s", _sep + min((size_t)(hiddenChars - total), strlen(_sep)), _text);
+    thaiTruncate(_window, _width / _charWidth + addChars - 1);
+  #else
     if (hiddenChars < strlen(_text)) {
     //TODO
     #pragma GCC diagnostic push
@@ -245,6 +276,7 @@ void ScrollWidget::_draw() {
       const char* _scursor = _sep + (_cursor - (_text + strlen(_text)));
       snprintf(_window, _width / _charWidth + addChars, "%s%s", _scursor, _text);
     }
+  #endif
     if(_fb->ready()){
     #ifdef PSFBUFFER
       _fb->fillRect(0, 0, _width, _textheight, _bgcolor);
